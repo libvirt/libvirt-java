@@ -441,6 +441,8 @@ public interface Libvirt extends Library {
                              virDomainMemoryStats[] stats, int nrStats, int flags);
     int virDomainGetCPUStats(DomainPointer virDomainPtr,
                              virTypedParameter[] params, int nparams, int start_cpu, int ncpus, int flags);
+    int virDomainPinEmulator(DomainPointer virDomainPtr,
+                             byte[] cpumap, int maplen, int flags);
     int virDomainPinVcpu(DomainPointer virDomainPtr,
                          int vcpu, byte[] cpumap, int maplen);
     int virDomainPMSuspendForDuration(DomainPointer virDomainPtr,

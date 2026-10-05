@@ -2285,6 +2285,26 @@ public class Domain {
     }
 
     /**
+     * Dynamically changes the real CPUs which can be allocated to all emulator
+     * threads. This function may require privileged access to the hypervisor.
+     *
+     * @param cpumap
+     *            bit map of real CPUs represented by the lower 8 bits of
+     *            each int in the array. Each bit set to 1 means that
+     *            corresponding CPU is usable. Bytes are stored in little-endian
+     *            order: CPU0-7, 8-15... In each byte, lowest CPU number is
+     *            least significant bit.
+     * @param flags
+     *            see {@link ModificationImpact}
+     * @throws LibvirtException
+     */
+    public void pinEmulator(final int[] cpumap, final int flags)
+            throws LibvirtException {
+        byte[] packedMap = packCpuMap(cpumap);
+        processError(libvirt.virDomainPinEmulator(vdp, packedMap, cpumap.length, flags));
+    }
+
+    /**
      * Dynamically changes the real CPUs which can be allocated to a virtual
      * CPU. This function requires privileged access to the hypervisor.
      *
@@ -2300,11 +2320,16 @@ public class Domain {
      */
     public void pinVcpu(final int vcpu, final int[] cpumap)
             throws LibvirtException {
+        byte[] packedMap = packCpuMap(cpumap);
+        processError(libvirt.virDomainPinVcpu(vdp, vcpu, packedMap, cpumap.length));
+    }
+
+    private static byte[] packCpuMap(final int[] cpumap) {
         byte[] packedMap = new byte[cpumap.length];
         for (int x = 0; x < cpumap.length; x++) {
             packedMap[x] = (byte) cpumap[x];
         }
-        processError(libvirt.virDomainPinVcpu(vdp, vcpu, packedMap, cpumap.length));
+        return packedMap;
     }
 
     /**
