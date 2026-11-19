@@ -21,7 +21,14 @@
     <scm>
 	<url>https://gitlab.com/libvirt/libvirt-java</url>
     </scm>
-
+    <developers>
+      <developer>
+        <name>The Libvirt Development Community</name>
+        <email>devel@lists.libvirt.org</email>
+        <organization>The Libvirt Project</organization>
+        <organizationUrl>https://libvirt.org</organizationUrl>
+      </developer>
+    </developers>
     <dependencies>
         <dependency>
           <groupId>net.java.dev.jna</groupId>
