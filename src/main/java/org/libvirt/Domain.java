@@ -2324,6 +2324,28 @@ public class Domain {
         processError(libvirt.virDomainPinVcpu(vdp, vcpu, packedMap, cpumap.length));
     }
 
+    /**
+     * Dynamically changes the real CPUs which can be allocated to a virtual
+     * CPU. This function may require privileged access to the hypervisor.
+     *
+     * @param vcpu
+     *            virtual cpu number
+     * @param cpumap
+     *            bit map of real CPUs represented by the lower 8 bits of
+     *            each int in the array. Each bit set to 1 means that
+     *            corresponding CPU is usable. Bytes are stored in little-endian
+     *            order: CPU0-7, 8-15... In each byte, lowest CPU number is
+     *            least significant bit.
+     * @param flags
+     *            see {@link ModificationImpact}
+     * @throws LibvirtException
+     */
+    public void pinVcpu(final int vcpu, final int[] cpumap, final int flags)
+            throws LibvirtException {
+        byte[] packedMap = packCpuMap(cpumap);
+        processError(libvirt.virDomainPinVcpuFlags(vdp, vcpu, packedMap, cpumap.length, flags));
+    }
+
     private static byte[] packCpuMap(final int[] cpumap) {
         byte[] packedMap = new byte[cpumap.length];
         for (int x = 0; x < cpumap.length; x++) {

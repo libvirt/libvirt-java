@@ -445,6 +445,8 @@ public interface Libvirt extends Library {
                              byte[] cpumap, int maplen, int flags);
     int virDomainPinVcpu(DomainPointer virDomainPtr,
                          int vcpu, byte[] cpumap, int maplen);
+    int virDomainPinVcpuFlags(DomainPointer virDomainPtr,
+                              int vcpu, byte[] cpumap, int maplen, int flags);
     int virDomainPMSuspendForDuration(DomainPointer virDomainPtr,
                                       int target, long duration, int flags);
     int virDomainPMWakeup(DomainPointer virDomainPtr, int flags);
