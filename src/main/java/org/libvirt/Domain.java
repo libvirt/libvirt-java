@@ -2311,7 +2311,7 @@ public class Domain {
      * @param vcpu
      *            virtual cpu number
      * @param cpumap
-     *            bit map of real CPUs represented by the the lower 8 bits of
+     *            bit map of real CPUs represented by the lower 8 bits of
      *            each int in the array. Each bit set to 1 means that
      *            corresponding CPU is usable. Bytes are stored in little-endian
      *            order: CPU0-7, 8-15... In each byte, lowest CPU number is
